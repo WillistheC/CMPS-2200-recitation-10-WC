@@ -19,6 +19,8 @@ def test_edge_contract_seq():
     # these are the super vertices
     assert sorted(list(new_vertices)) == ['b', 'c', 'e', 'f', 'g', 'i']
     # map: a->b  d->e  h->g, plus the singletons  
+    print(sorted(new_vertices))
+    print(sorted(vertex_map.items()))
     assert vertex_map['a'] == 'b'
     assert vertex_map['b'] == 'b'
     assert vertex_map['c'] == 'c'

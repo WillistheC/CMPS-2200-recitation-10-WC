@@ -41,8 +41,18 @@ def edge_contract_seq(vertices, edges):
     # set of super vertices
     new_vertices = set()
     for e in edges:
-        ### TODO: complete
-        pass
+        u, v = e[0], e[1]
+        if u not in selected_vertices and v not in selected_vertices:
+            selected_vertices.add(u)
+            selected_vertices.add(v)
+            vertex_map[u] = v
+            vertex_map[v] = v
+            new_vertices.discard(u)
+            new_vertices.add(v)
+    for v in vertices:
+        if v not in vertex_map:
+            vertex_map[v] = v
+            new_vertices.add(v)
     return new_vertices, vertex_map
 
 def edge_contract_seq_sizes(vertices, edges, sizes):
@@ -58,9 +68,19 @@ def edge_contract_seq_sizes(vertices, edges, sizes):
     vertex_map = {}
     new_vertices = set()
     for e in edges:
-        ### TODO: complete
-        pass
-        
+        u, v = e[0], e[1]
+        if u not in selected_vertices and v not in selected_vertices:
+            selected_vertices.add(u)
+            selected_vertices.add(v)
+            vertex_map[u] = v
+            vertex_map[v] = v
+            new_vertices.discard(u)
+            new_vertices.add(v)
+            sizes[v] += sizes[u]
+    for v in vertices:
+        if v not in vertex_map:
+            vertex_map[v] = v
+            new_vertices.add(v)
     return new_vertices, vertex_map, sizes
 
 def component_sizes(vertices, edges, partition_graph_f, sizes):
