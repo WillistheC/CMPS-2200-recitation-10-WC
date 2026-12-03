@@ -17,3 +17,7 @@ For vertex $v$ to be removed, it needs to be a satellite (probability of $0.5) a
 This gives a total probability of $0.5-0.5^{d+1}$
 
 - **2) (2 pts)** Suppose I come up with a contraction algorithm that is guaranteed to reduce $|V|$ by 5 at each iteration. In Big-Oh notation, what is the worst-case number of iterations this contraction algorithm will have?
+
+The worst case occurs when $n = |V|$ (when there is the highest amount of reductions to be done)
+
+Reducing $|V|$ by $5$ each round leaves $n - 5k$ vertices after $k$ iterations, so it will take $~\frac{n}{5}$ iterations to complete giving $O(n)$
